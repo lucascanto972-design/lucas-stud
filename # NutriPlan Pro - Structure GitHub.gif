@@ -1,0 +1,118 @@
+# NutriPlan Pro - Structure GitHub
+
+Ce dépôt est prêt à être publié sur GitHub pour héberger le projet **NutriPlan Pro**.
+
+## 📁 Structure du projet
+
+```
+NutriPlanPro/
+├── public/
+│   ├── assets/
+│   │   ├── logo.png
+│   │   └── images/
+│   │       ├── recipe_01.jpg
+│   │       ├── recipe_02.jpg
+│   │       ├── ...
+│   │       └── recipe_19.jpg
+│   └── index.html
+├── src/
+│   ├── App.jsx
+│   ├── components/
+│   │   ├── ChatInput.jsx
+│   │   ├── RecipeModal.jsx
+│   │   └── WorkoutForm.jsx
+│   └── data/
+│       └── recipes.js
+├── package.json
+├── tailwind.config.js
+├── postcss.config.js
+└── README.md
+```
+
+## 🚀 Installation
+
+```bash
+git clone https://github.com/votre-utilisateur/nutriplan-pro.git
+cd nutriplan-pro
+npm install
+npm run dev
+```
+
+## 🧩 Technologies utilisées
+- **React 18** (composants fonctionnels)
+- **TailwindCSS** (design rapide et responsive)
+- **Framer Motion** (animations fluides)
+- **Fetch API** pour la communication avec le Coach IA (`/api/coach`)
+
+## 🧠 Fonctionnalités principales
+1. **Accueil** — Présentation de l'application, CTA vers les fonctionnalités.
+2. **Recettes équilibrées (19 recettes)** — affichage dynamique avec modal détaillée.
+3. **Créateur de Séances** — génération de programmes selon type, durée, intensité.
+4. **Coach IA** — chat interactif simulé, prêt à relier à un backend.
+
+## 🖼️ Aperçu visuel
+Le design suit un thème moderne, clair et axé bien-être, avec des dominantes **vert**, **orange**, et **bleu-vert**.
+
+## 📦 Exemple de package.json
+```json
+{
+  "name": "nutriplan-pro",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "framer-motion": "^10.16.4"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.31",
+    "autoprefixer": "^10.4.16",
+    "vite": "^5.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
+```
+
+## ⚙️ Exemple de configuration Tailwind (`tailwind.config.js`)
+```js
+module.exports = {
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#10B981', // vert émeraude
+        accent: '#F97316', // orange
+        tealish: '#14B8A6' // bleu-vert
+      },
+    },
+  },
+  plugins: [],
+}
+```
+
+## 💬 Backend IA (exemple Express)
+```js
+import express from 'express';
+const app = express();
+app.use(express.json());
+
+app.post('/api/coach', async (req, res) => {
+  const { message } = req.body;
+  // Exemple : appel à une API IA ici (OpenAI ou autre)
+  res.json({ reply: `Voici une réponse simulée pour : ${message}` });
+});
+
+app.listen(3000, () => console.log('Coach IA actif sur http://localhost:3000'));
+```
+
+## 📘 Licence
+Projet open source sous licence MIT.
+
+---
+
+Souhaitez-vous que je crée directement le **fichier ZIP GitHub** contenant cette structure complète (avec tous les fichiers initiaux et un README prêt à publier) ?
